@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `kernel` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/kernel
-> **Generated:** 2026-10-01 08:41 UTC from commit `c1b3943`
+> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
 
 ---
 
@@ -271,18 +271,6 @@
 ## `rtc-rv5c386a`
 
 > Source: https://github.com/openwrt/openwrt/tree/master/package/kernel/rtc-rv5c386a
-
----
-
-## `rtl8812au-ct`
-
-| Field | Value |
-|---|---|
-| License | GPLv2 |
-| Maintainer | Ben Greear <greearb@candelatech.com> |
-| Source URL | https://github.com/greearb/rtl8812AU_8821AU_linux.git |
-
-> Source: https://github.com/openwrt/openwrt/tree/master/package/kernel/rtl8812au-ct
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Source:** [`lib/debug_remote.c`](https://github.com/jow-/ucode/blob/master/lib/debug_remote.c)
 > **Live docs:** https://ucode.mein.io/module-debug_remote.html
-> **Generated:** 2026-10-01 08:40 UTC from commit `cef095d`
+> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
 
 ---
 
@@ -727,6 +727,34 @@ values involving Infinity are returned as the max double precision value
 +/-1e309 (JSON), whereas when run as <code>-e &quot;print(...)&quot;</code> Infinity is
 represented by the string <code>Infinity</code>. The boolean check <code>isinf()</code> is
 available to determine Infinity values.</p></dd>
+<dt><a href="#module_netaddr">netaddr</a></dt>
+<dd><h1 id="network-address">Network Address</h1>
+<p>The <code>netaddr</code> module provides functions and the <code>netaddr.range</code> object type
+for parsing, validating and manipulating IP addresses, network prefixes and
+MAC addresses.</p>
+<p>Address ranges are represented by <code>netaddr.range</code> instances which carry the
+address, its family and a prefix size (CIDR notation). Instances are
+created with the <code>new()</code>, <code>IPv4()</code>, <code>IPv6()</code> or <code>MAC()</code> functions:</p>
+<pre class="prettyprint source lang-javascript"><code>import * as netaddr from 'netaddr';
+
+<p>const addr = netaddr.new(&#39;10.24.0.1/24&#39;);
+const addr = netaddr.new(&#39;10.24.0.1/255.255.255.0&#39;);
+const addr = netaddr.new(&#39;10.24.0.1&#39;, &#39;255.255.255.0&#39;);  // separate netmask
+const addr = netaddr.new(&#39;10.24.0.1/24&#39;, 16);            // override netmask</p>
+<p>const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/64&#39;);
+const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::&#39;);</p>
+<p>const mac = netaddr.new(&#39;00:11:22:cc:dd:ee&#39;);
+const mac = netaddr.MAC(&#39;C0:B6:F9:00:00:00/24&#39;);
+</code></pre></p>
+<p>The <code>checkv4()</code>, <code>checkv6()</code> and <code>checkmac()</code> functions provide
+non-throwing validation, returning the canonical string representation of
+the given address or <code>null</code> if the argument is not a valid address of the
+respective family:</p>
+<pre class="prettyprint source lang-javascript"><code>netaddr.checkv4('127.0.0.1');  // &quot;127.0.0.1&quot;
+netaddr.checkv6('::1');        // &quot;::1&quot;
+netaddr.checkmac('00:11:22:cc:dd:ee');  // &quot;00:11:22:CC:DD:EE&quot;
+netaddr.checkv4('nonsense');   // null
+</code></pre></dd>
 <dt><a href="#module_nl80211">nl80211</a></dt>
 <dd><h1 id="wireless-netlink">Wireless Netlink</h1>
 <p>The <code>nl80211</code> module provides functions for interacting with the nl80211 netlink interface
@@ -1009,6 +1037,27 @@ let listener = rtnl.listener((msg) =&gt; {
 </code></pre></p>
 <p>Additionally, the rtnl module namespace may also be imported by invoking
 the <code>ucode</code> interpreter with the <code>-lrtnl</code> switch.</p></dd>
+<dt><a href="#module_serial">serial</a></dt>
+<dd><h1 id="serial-port-access">Serial Port Access</h1>
+<p>The <code>serial</code> module provides raw access to the termios terminal API and
+the serial port modem control lines.</p>
+<p>Functions can be individually imported and directly accessed using the
+[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
+syntax:</p>
+<pre class="prettyprint source"><code>import { attr, B115200 } from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(attr(fd));
+</code></pre></p>
+<p>Alternatively, the module namespace can be imported
+using a wildcard import statement:</p>
+<pre class="prettyprint source"><code>import * as serial from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(serial.attr(fd));
+</code></pre></p>
+<p>Additionally, the serial module namespace may also be imported by invoking
+the <code>ucode</code> interpreter with the <code>-lserial</code> switch.</p></dd>
 <dt><a href="#module_socket">socket</a></dt>
 <dd><h1 id="socket-module">Socket Module</h1>
 <p>The <code>socket</code> module provides functions for interacting with sockets.</p>
@@ -1595,71 +1644,4 @@ const obj = conn.publish(&quot;my.service&quot;, {
         req.reply({ message: &quot;Hello from &quot; + msg.name });
     }
 });
-</code></pre></p>
-<h3 id="event-broadcasting">Event broadcasting</h3>
-<pre class="prettyprint source lang-js"><code>const ubus = require(&quot;ubus&quot;);
-
-<p>const conn = ubus.connect();</p>
-<p>// Register as event listener
-const listener = conn.listener(&quot;my.event.*&quot;, (pattern, data) =&gt; {
-    printf(&quot;Received event: %s %.J\n&quot;, pattern, data);
-});</p>
-<p>// Send an event
-conn.event(&quot;my.event.test&quot;, { data: &quot;test payload&quot; });
-</code></pre></p>
-</dd>
-<dt><a href="#module_uci">uci</a></dt>
-<dd><h1 id="openwrt-uci-configuration">OpenWrt UCI configuration</h1>
-<p>The <code>uci</code> module provides access to the native OpenWrt
-[libuci](https://github.com/openwrt/uci) API for reading and
-manipulating UCI configuration files.</p>
-<p>Functions can be individually imported and directly accessed using the
-[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
-syntax:</p>
-<pre class="prettyprint source"><code>import { cursor } from 'uci';
-
-<p>let ctx = cursor();
-let hostname = ctx.get_first(&#39;system&#39;, &#39;system&#39;, &#39;hostname&#39;);
-</code></pre></p>
-<p>Alternatively, the module namespace can be imported
-using a wildcard import statement:</p>
-<pre class="prettyprint source"><code>import * as uci from 'uci';
-
-<p>let ctx = uci.cursor();
-let hostname = ctx.get_first(&#39;system&#39;, &#39;system&#39;, &#39;hostname&#39;);
-</code></pre></p>
-<p>Additionally, the uci module namespace may also be imported by invoking
-the <code>ucode</code> interpreter with the <code>-luci</code> switch.</p></dd>
-<dt><a href="#module_uloop">uloop</a></dt>
-<dd><h1 id="openwrt-uloop-event-loop">OpenWrt uloop event loop</h1>
-<p>The <code>uloop</code> binding provides functions for integrating with the OpenWrt
-[uloop library](https://github.com/openwrt/libubox/blob/master/uloop.h).</p>
-<p>Functions can be individually imported and directly accessed using the
-[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
-syntax:</p>
-<pre class="prettyprint source lang-javascript"><code>import { init, handle, timer, interval, process, signal, task, run } from 'uloop';
-
-<p>init();</p>
-<p>handle(…);
-timer(…);
-interval(…);
-process(…);
-signal(…);
-task(…);</p>
-<p>run();
-</code></pre></p>
-<p>Alternatively, the module namespace can be imported using a wildcard import
-statement:</p>
-<pre class="prettyprint source lang-javascript"><code>import * as uloop from 'uloop';
-
-<p>uloop.init();</p>
-<p>uloop.handle(…);
-uloop.timer(…);
-uloop.interval(…);
-uloop.process(…);
-uloop.signal(…);
-uloop.task(…);</p>
-<p>uloop.run();
-</code></pre></p>
-<p>Additionally, the uloop binding namespace may also be imported by invoking
-the <code>ucode</code> interpreter with the <
+</c

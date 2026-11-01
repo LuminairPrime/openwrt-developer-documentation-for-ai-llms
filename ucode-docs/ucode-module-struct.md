@@ -2,7 +2,7 @@
 
 > **Source:** [`lib/struct.c`](https://github.com/jow-/ucode/blob/master/lib/struct.c)
 > **Live docs:** https://ucode.mein.io/module-struct.html
-> **Generated:** 2026-10-01 08:40 UTC from commit `cef095d`
+> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
 
 ---
 
@@ -1187,6 +1187,34 @@ values involving Infinity are returned as the max double precision value
 +/-1e309 (JSON), whereas when run as <code>-e &quot;print(...)&quot;</code> Infinity is
 represented by the string <code>Infinity</code>. The boolean check <code>isinf()</code> is
 available to determine Infinity values.</p></dd>
+<dt><a href="#module_netaddr">netaddr</a></dt>
+<dd><h1 id="network-address">Network Address</h1>
+<p>The <code>netaddr</code> module provides functions and the <code>netaddr.range</code> object type
+for parsing, validating and manipulating IP addresses, network prefixes and
+MAC addresses.</p>
+<p>Address ranges are represented by <code>netaddr.range</code> instances which carry the
+address, its family and a prefix size (CIDR notation). Instances are
+created with the <code>new()</code>, <code>IPv4()</code>, <code>IPv6()</code> or <code>MAC()</code> functions:</p>
+<pre class="prettyprint source lang-javascript"><code>import * as netaddr from 'netaddr';
+
+<p>const addr = netaddr.new(&#39;10.24.0.1/24&#39;);
+const addr = netaddr.new(&#39;10.24.0.1/255.255.255.0&#39;);
+const addr = netaddr.new(&#39;10.24.0.1&#39;, &#39;255.255.255.0&#39;);  // separate netmask
+const addr = netaddr.new(&#39;10.24.0.1/24&#39;, 16);            // override netmask</p>
+<p>const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/64&#39;);
+const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::&#39;);</p>
+<p>const mac = netaddr.new(&#39;00:11:22:cc:dd:ee&#39;);
+const mac = netaddr.MAC(&#39;C0:B6:F9:00:00:00/24&#39;);
+</code></pre></p>
+<p>The <code>checkv4()</code>, <code>checkv6()</code> and <code>checkmac()</code> functions provide
+non-throwing validation, returning the canonical string representation of
+the given address or <code>null</code> if the argument is not a valid address of the
+respective family:</p>
+<pre class="prettyprint source lang-javascript"><code>netaddr.checkv4('127.0.0.1');  // &quot;127.0.0.1&quot;
+netaddr.checkv6('::1');        // &quot;::1&quot;
+netaddr.checkmac('00:11:22:cc:dd:ee');  // &quot;00:11:22:CC:DD:EE&quot;
+netaddr.checkv4('nonsense');   // null
+</code></pre></dd>
 <dt><a href="#module_nl80211">nl80211</a></dt>
 <dd><h1 id="wireless-netlink">Wireless Netlink</h1>
 <p>The <code>nl80211</code> module provides functions for interacting with the nl80211 netlink interface
@@ -1469,6 +1497,27 @@ let listener = rtnl.listener((msg) =&gt; {
 </code></pre></p>
 <p>Additionally, the rtnl module namespace may also be imported by invoking
 the <code>ucode</code> interpreter with the <code>-lrtnl</code> switch.</p></dd>
+<dt><a href="#module_serial">serial</a></dt>
+<dd><h1 id="serial-port-access">Serial Port Access</h1>
+<p>The <code>serial</code> module provides raw access to the termios terminal API and
+the serial port modem control lines.</p>
+<p>Functions can be individually imported and directly accessed using the
+[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
+syntax:</p>
+<pre class="prettyprint source"><code>import { attr, B115200 } from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(attr(fd));
+</code></pre></p>
+<p>Alternatively, the module namespace can be imported
+using a wildcard import statement:</p>
+<pre class="prettyprint source"><code>import * as serial from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(serial.attr(fd));
+</code></pre></p>
+<p>Additionally, the serial module namespace may also be imported by invoking
+the <code>ucode</code> interpreter with the <code>-lserial</code> switch.</p></dd>
 <dt><a href="#module_socket">socket</a></dt>
 <dd><h1 id="socket-module">Socket Module</h1>
 <p>The <code>socket</code> module provides functions for interacting with sockets.</p>
@@ -1604,190 +1653,4 @@ count of zero.</p>
 ucode values should be obvious given their types.  The 'Standard size' column
 refers to the size of the packed value in bytes when using standard size;
 that is, when the format string starts with one of <code>'&lt;'</code>, <code>'&gt;'</code>, <code>'!'</code> or
-<code>'='</code>.  When using native size, the size of the packed value is platform
-dependent.</p>
-<table>
-<thead>
-<tr>
-<th>Format</th>
-<th>C Type</th>
-<th>Ucode type</th>
-<th>Standard size</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>x</code></td>
-<td><em>pad byte</em></td>
-<td><em>no value</em></td>
-<td></td>
-<td>(7)</td>
-</tr>
-<tr>
-<td><code>c</code></td>
-<td><code>char</code></td>
-<td>string</td>
-<td>1</td>
-<td></td>
-</tr>
-<tr>
-<td><code>b</code></td>
-<td><code>signed char</code></td>
-<td>int</td>
-<td>1</td>
-<td>(1), (2)</td>
-</tr>
-<tr>
-<td><code>B</code></td>
-<td><code>unsigned char</code></td>
-<td>int</td>
-<td>1</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>?</code></td>
-<td><code>_Bool</code></td>
-<td>bool</td>
-<td>1</td>
-<td>(1)</td>
-</tr>
-<tr>
-<td><code>h</code></td>
-<td><code>short</code></td>
-<td>int</td>
-<td>2</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>H</code></td>
-<td><code>unsigned short</code></td>
-<td>int</td>
-<td>2</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>i</code></td>
-<td><code>int</code></td>
-<td>int</td>
-<td>4</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>I</code></td>
-<td><code>unsigned int</code></td>
-<td>int</td>
-<td>4</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>l</code></td>
-<td><code>long</code></td>
-<td>int</td>
-<td>4</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>L</code></td>
-<td><code>unsigned long</code></td>
-<td>int</td>
-<td>4</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>q</code></td>
-<td><code>long long</code></td>
-<td>int</td>
-<td>8</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>Q</code></td>
-<td><code>unsigned long long</code></td>
-<td>int</td>
-<td>8</td>
-<td>(2)</td>
-</tr>
-<tr>
-<td><code>n</code></td>
-<td><code>ssize_t</code></td>
-<td>int</td>
-<td></td>
-<td>(3)</td>
-</tr>
-<tr>
-<td><code>N</code></td>
-<td><code>size_t</code></td>
-<td>int</td>
-<td></td>
-<td>(3)</td>
-</tr>
-<tr>
-<td><code>e</code></td>
-<td>(6)</td>
-<td>double</td>
-<td>2</td>
-<td>(4)</td>
-</tr>
-<tr>
-<td><code>f</code></td>
-<td><code>float</code></td>
-<td>double</td>
-<td>4</td>
-<td>(4)</td>
-</tr>
-<tr>
-<td><code>d</code></td>
-<td><code>double</code></td>
-<td>double</td>
-<td>8</td>
-<td>(4)</td>
-</tr>
-<tr>
-<td><code>s</code></td>
-<td><code>char[]</code></td>
-<td>double</td>
-<td></td>
-<td>(9)</td>
-</tr>
-<tr>
-<td><code>p</code></td>
-<td><code>char[]</code></td>
-<td>double</td>
-<td></td>
-<td>(8)</td>
-</tr>
-<tr>
-<td><code>P</code></td>
-<td><code>void *</code></td>
-<td>int</td>
-<td></td>
-<td>(5)</td>
-</tr>
-<tr>
-<td><code>*</code></td>
-<td><code>char[]</code></td>
-<td>string</td>
-<td></td>
-<td>(10)</td>
-</tr>
-<tr>
-<td><code>X</code></td>
-<td><code>char[]</code></td>
-<td>string</td>
-<td></td>
-<td>(11)</td>
-</tr>
-<tr>
-<td><code>Z</code></td>
-<td><code>char[]</code></td>
-<td>string</td>
-<td></td>
-<td>(12)</td>
-</tr>
-</tbody>
-</table>
-<p>Notes:</p>
-<ul>
-<li>
-<p>(1) The <code>'?'</code> conversion code corresponds to the <code>_Bool</code
+<c

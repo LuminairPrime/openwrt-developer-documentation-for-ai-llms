@@ -1,8 +1,8 @@
 # LuCI JS API Complete Reference
 
-> **Source:** https://github.com/openwrt/luci (commit: `32775cf`)
+> **Source:** https://github.com/openwrt/luci (commit: `5599f42`)
 > **Live docs:** https://openwrt.github.io/luci/jsapi/
-> **Generated:** 2026-10-01 08:41 UTC
+> **Generated:** 2026-11-01 09:02 UTC
 > **Standalone use:** This file is self-contained. All API classes
 > are embedded below. TOC links use in-page anchors.
 

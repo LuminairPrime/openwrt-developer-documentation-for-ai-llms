@@ -2,7 +2,7 @@
 
 > **Source:** [`lib/resolv.c`](https://github.com/jow-/ucode/blob/master/lib/resolv.c)
 > **Live docs:** https://ucode.mein.io/module-resolv.html
-> **Generated:** 2026-10-01 08:40 UTC from commit `cef095d`
+> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
 
 ---
 
@@ -948,6 +948,34 @@ values involving Infinity are returned as the max double precision value
 +/-1e309 (JSON), whereas when run as <code>-e &quot;print(...)&quot;</code> Infinity is
 represented by the string <code>Infinity</code>. The boolean check <code>isinf()</code> is
 available to determine Infinity values.</p></dd>
+<dt><a href="#module_netaddr">netaddr</a></dt>
+<dd><h1 id="network-address">Network Address</h1>
+<p>The <code>netaddr</code> module provides functions and the <code>netaddr.range</code> object type
+for parsing, validating and manipulating IP addresses, network prefixes and
+MAC addresses.</p>
+<p>Address ranges are represented by <code>netaddr.range</code> instances which carry the
+address, its family and a prefix size (CIDR notation). Instances are
+created with the <code>new()</code>, <code>IPv4()</code>, <code>IPv6()</code> or <code>MAC()</code> functions:</p>
+<pre class="prettyprint source lang-javascript"><code>import * as netaddr from 'netaddr';
+
+<p>const addr = netaddr.new(&#39;10.24.0.1/24&#39;);
+const addr = netaddr.new(&#39;10.24.0.1/255.255.255.0&#39;);
+const addr = netaddr.new(&#39;10.24.0.1&#39;, &#39;255.255.255.0&#39;);  // separate netmask
+const addr = netaddr.new(&#39;10.24.0.1/24&#39;, 16);            // override netmask</p>
+<p>const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/64&#39;);
+const addr6 = netaddr.new(&#39;fe80::221:63ff:fe75:aa17/ffff:ffff:ffff:ffff::&#39;);</p>
+<p>const mac = netaddr.new(&#39;00:11:22:cc:dd:ee&#39;);
+const mac = netaddr.MAC(&#39;C0:B6:F9:00:00:00/24&#39;);
+</code></pre></p>
+<p>The <code>checkv4()</code>, <code>checkv6()</code> and <code>checkmac()</code> functions provide
+non-throwing validation, returning the canonical string representation of
+the given address or <code>null</code> if the argument is not a valid address of the
+respective family:</p>
+<pre class="prettyprint source lang-javascript"><code>netaddr.checkv4('127.0.0.1');  // &quot;127.0.0.1&quot;
+netaddr.checkv6('::1');        // &quot;::1&quot;
+netaddr.checkmac('00:11:22:cc:dd:ee');  // &quot;00:11:22:CC:DD:EE&quot;
+netaddr.checkv4('nonsense');   // null
+</code></pre></dd>
 <dt><a href="#module_nl80211">nl80211</a></dt>
 <dd><h1 id="wireless-netlink">Wireless Netlink</h1>
 <p>The <code>nl80211</code> module provides functions for interacting with the nl80211 netlink interface
@@ -1230,6 +1258,27 @@ let listener = rtnl.listener((msg) =&gt; {
 </code></pre></p>
 <p>Additionally, the rtnl module namespace may also be imported by invoking
 the <code>ucode</code> interpreter with the <code>-lrtnl</code> switch.</p></dd>
+<dt><a href="#module_serial">serial</a></dt>
+<dd><h1 id="serial-port-access">Serial Port Access</h1>
+<p>The <code>serial</code> module provides raw access to the termios terminal API and
+the serial port modem control lines.</p>
+<p>Functions can be individually imported and directly accessed using the
+[named import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#named_import)
+syntax:</p>
+<pre class="prettyprint source"><code>import { attr, B115200 } from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(attr(fd));
+</code></pre></p>
+<p>Alternatively, the module namespace can be imported
+using a wildcard import statement:</p>
+<pre class="prettyprint source"><code>import * as serial from 'serial';
+
+<p>let fd = io.open(&#39;/dev/ttyS0&#39;, io.O_RDWR);
+print(serial.attr(fd));
+</code></pre></p>
+<p>Additionally, the serial module namespace may also be imported by invoking
+the <code>ucode</code> interpreter with the <code>-lserial</code> switch.</p></dd>
 <dt><a href="#module_socket">socket</a></dt>
 <dd><h1 id="socket-module">Socket Module</h1>
 <p>The <code>socket</code> module provides functions for interacting with sockets.</p>
@@ -1691,55 +1740,4 @@ mode since padding is implicit. In standard mode, the user is
 responsible for inserting any desired padding.</p>
 <p>Note in the first <code>pack()</code> call below that three NUL bytes were added after
 the packed <code>'#'</code> to align the following integer on a four-byte boundary.
-In this example, the output was produced on a little endian machine:</p>
-<pre class="prettyprint source"><code>import { pack } from 'struct';
-
-<p>pack(&quot;@ci&quot;, &quot;#&quot;, 0x12131415);  // &quot;#\x00\x00\x00\x15\x14\x13\x12&quot;
-pack(&quot;@ic&quot;, 0x12131415, &quot;#&quot;);  // &quot;\x15\x14\x13\x12#&quot;
-</code></pre></p>
-<p>The following format <code>'ih0i'</code> results in two pad bytes being added at the
-end, assuming the platform's ints are aligned on 4-byte boundaries:</p>
-<pre class="prettyprint source"><code>import { pack } from 'struct';
-
-<p>pack(&quot;ih0i&quot;, 0x01010101, 0x0202);  // &quot;\x01\x01\x01\x01\x02\x02\x00\x00&quot;
-</code></pre></p>
-<p>Use the wildcard format to extract the remainder of the input data:</p>
-<pre class="prettyprint source"><code>import { unpack } from 'struct';
-
-<p>unpack(&quot;ccc*&quot;, &quot;foobarbaz&quot;);   // [ &quot;f&quot;, &quot;o&quot;, &quot;o&quot;, &quot;barbaz&quot; ]
-unpack(&quot;ccc3*&quot;, &quot;foobarbaz&quot;);  // [ &quot;f&quot;, &quot;o&quot;, &quot;o&quot;, &quot;bar&quot; ]
-</code></pre></p>
-<p>Use the wildcard format to pack binary stings as-is into the result data:</p>
-<pre class="prettyprint source"><code>import { pack } from 'struct';
-
-<p>pack(&quot;h<em>h&quot;, 0x0101, &quot;\x02\x00\x03&quot;, 0x0404);  // &quot;\x01\x01\x02\x00\x03\x04\x04&quot;
-pack(&quot;c3</em>c&quot;, &quot;a&quot;, &quot;foobar&quot;, &quot;c&quot;);  // &quot;afooc&quot;
-</code></pre></p>
-</dd>
-<dt><a href="#module_ubus">ubus</a></dt>
-<dd><h1 id="ubus-ipc">Ubus IPC</h1>
-<p>The <code>ubus</code> module provides functions for OpenWrt inter-process
-communication, including access to ubus registered modules and their
-methods, as well as monitoring and publish/subscribe activity on the
-ubus message bus.</p>
-<p>Functions can be individually imported using named import syntax:</p>
-<pre class="prettyprint source language-javascript"><code>import { connect } from 'ubus';
-
-<p>const ubus = connect();
-const result = ubus.call(&quot;session&quot;, &quot;get&quot;, { key: &quot;value&quot; });
-</code></pre></p>
-<p>Alternatively, the module namespace can be imported using a wildcard
-import:</p>
-<pre class="prettyprint source lang-js"><code>import * as ubus from 'ubus';
-
-<p>const ctx = ubus.connect();
-</code></pre></p>
-<p>The <code>ubus</code> module may also be loaded via the <code>-lubus</code> interpreter switch.</p>
-<h2 id="architecture">Architecture</h2>
-<p>Ubus uses a broker pattern architecture with three main components:</p>
-<ul>
-<li><strong><code>ubusd</code></strong>: The central message router/broker that manages
-registrations and forwards messages between objects</li>
-<li><strong>Server objects</strong>: Interfaces/daemons that register methods for
-clients to call</li>
-<li><strong>Client objects</strong>: Callers that invoke server obj
+In this example
