@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `firmware` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/firmware
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -91,7 +91,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 20261019 |
+| Version | 20261124 |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
 | Source URL | @KERNEL/linux/kernel/firmware |
 

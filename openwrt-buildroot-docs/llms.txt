@@ -1,6 +1,6 @@
 # OpenWrt Buildroot Documentation Index
-# Source: https://github.com/openwrt/openwrt (commit: 291615b)
-# Generated: 2026-11-01 09:02 UTC
+# Source: https://github.com/openwrt/openwrt (commit: 83fbea0)
+# Generated: 2026-12-01 19:04 UTC
 #
 # Package metadata and README files from the OpenWrt buildroot.
 #

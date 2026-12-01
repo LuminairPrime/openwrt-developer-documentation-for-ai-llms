@@ -2,7 +2,7 @@
 
 > **Source:** [`lib/struct.c`](https://github.com/jow-/ucode/blob/master/lib/struct.c)
 > **Live docs:** https://ucode.mein.io/module-struct.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 

@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `libs` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/libs
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -418,7 +418,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 3.6.7 |
+| Version | 3.6.8 |
 | License | GPL-2.0-or-later |
 | Source URL | https://github.com/Mbed-TLS/$(PKG_NAME)/releases/download/$(PKG_NAME)-$(PKG_VERSION) |
 

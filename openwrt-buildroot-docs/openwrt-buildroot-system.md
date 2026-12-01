@@ -1,7 +1,7 @@
 # OpenWrt Buildroot: `system` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/system
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 

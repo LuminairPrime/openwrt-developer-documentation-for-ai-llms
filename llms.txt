@@ -4,7 +4,7 @@
 > **Source:** https://github.com/openwrt/luci
 > **Source:** https://github.com/jow-/ucode
 > **Source:** https://openwrt.org/
-> **Generated:** 2026-11-01 09:02 UTC
+> **Generated:** 2026-12-01 19:04 UTC
 
 This repository provides modular, LLM-optimized OpenWrt developer documentation.
 Use these reference files to establish technical context before generating code.

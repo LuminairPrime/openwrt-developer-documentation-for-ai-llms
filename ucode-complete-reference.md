@@ -1,8 +1,8 @@
 # ucode Complete API Reference
 
-> **Source:** https://github.com/jow-/ucode (commit: `a2c42ea`)
+> **Source:** https://github.com/jow-/ucode (commit: `dcfb42f`)
 > **Live docs:** https://ucode.mein.io/
-> **Generated:** 2026-11-01 09:02 UTC
+> **Generated:** 2026-12-01 19:04 UTC
 > **Standalone use:** This file is self-contained. TOC links use
 > in-page anchors. Cross-reference links point to the modular
 > ucode-docs/ files; the linked content is also embedded in this file.
@@ -42,7 +42,7 @@ OpenWrt APIs. Synchronous, procedural, no OOP standard library.
 
 > **Source:** [`lib/debug.c`](https://github.com/jow-/ucode/blob/master/lib/debug.c)
 > **Live docs:** https://ucode.mein.io/module-debug.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -1680,7 +1680,7 @@ requests, and replies all use JSON for data serialization.</p>
 
 > **Source:** [`lib/debug_proto.c`](https://github.com/jow-/ucode/blob/master/lib/debug_proto.c)
 > **Live docs:** https://ucode.mein.io/module-debug_proto.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -3332,7 +3332,7 @@ const obj = conn.publish(&quot;my.service&quot;, {
 
 > **Source:** [`lib/debug_remote.c`](https://github.com/jow-/ucode/blob/master/lib/debug_remote.c)
 > **Live docs:** https://ucode.mein.io/module-debug_remote.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -4984,7 +4984,7 @@ const obj = conn.publish(&quot;my.service&quot;, {
 
 > **Source:** [`lib/digest.c`](https://github.com/jow-/ucode/blob/master/lib/digest.c)
 > **Live docs:** https://ucode.mein.io/module-digest.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -6633,7 +6633,7 @@ const ubus_conn = ubus.connect();</p>
 
 > **Source:** [`lib/fs.c`](https://github.com/jow-/ucode/blob/master/lib/fs.c)
 > **Live docs:** https://ucode.mein.io/module-fs.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -8278,7 +8278,7 @@ const conn
 
 > **Source:** [`lib/io.c`](https://github.com/jow-/ucode/blob/master/lib/io.c)
 > **Live docs:** https://ucode.mein.io/module-io.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -9924,7 +9924,7 @@ if (conn) {
 
 > **Source:** [`lib/log.c`](https://github.com/jow-/ucode/blob/master/lib/log.c)
 > **Live docs:** https://ucode.mein.io/module-log.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -11683,7 +11683,7 @@ end, assuming the platform's ints are aligned on 4-byte boundaries:</p>
 
 > **Source:** [`lib/math.c`](https://github.com/jow-/ucode/blob/master/lib/math.c)
 > **Live docs:** https://ucode.mein.io/module-math.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -13325,7 +13325,7 @@ if (conn) {
 
 > **Source:** [`lib/netaddr.c`](https://github.com/jow-/ucode/blob/master/lib/netaddr.c)
 > **Live docs:** https://ucode.mein.io/module-netaddr.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -14960,7 +14960,7 @@ forwarded data when matching messages are received</li>
 
 > **Source:** [`lib/nl80211.c`](https://github.com/jow-/ucode/blob/master/lib/nl80211.c)
 > **Live docs:** https://ucode.mein.io/module-nl80211.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -16600,7 +16600,7 @@ forwarded data when matching messages are received</li>
 
 > **Source:** [`lib/resolv.c`](https://github.com/jow-/ucode/blob/master/lib/resolv.c)
 > **Live docs:** https://ucode.mein.io/module-resolv.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -18348,7 +18348,7 @@ In this example
 
 > **Source:** [`lib/rtnl.c`](https://github.com/jow-/ucode/blob/master/lib/rtnl.c)
 > **Live docs:** https://ucode.mein.io/module-rtnl.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -19989,7 +19989,7 @@ requests, and replies all use JSON for data serialization.</p>
 
 > **Source:** [`lib/serial.c`](https://github.com/jow-/ucode/blob/master/lib/serial.c)
 > **Live docs:** https://ucode.mein.io/module-serial.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -21634,7 +21634,7 @@ if (conn) {
 
 > **Source:** [`lib/socket.c`](https://github.com/jow-/ucode/blob/master/lib/socket.c)
 > **Live docs:** https://ucode.mein.io/module-socket.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -23281,7 +23281,7 @@ if (conn) {
 
 > **Source:** [`lib/struct.c`](https://github.com/jow-/ucode/blob/master/lib/struct.c)
 > **Live docs:** https://ucode.mein.io/module-struct.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -24942,7 +24942,7 @@ that is, when the format string starts with one of <code>'&lt;'</code>, <code>'&
 
 > **Source:** [`lib/ubus.c`](https://github.com/jow-/ucode/blob/master/lib/ubus.c)
 > **Live docs:** https://ucode.mein.io/module-ubus.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -26598,7 +26598,7 @@ unpack(&quot;ccc3*&quot;, &quot;fo
 
 > **Source:** [`lib/uci.c`](https://github.com/jow-/ucode/blob/master/lib/uci.c)
 > **Live docs:** https://ucode.mein.io/module-uci.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -28242,7 +28242,7 @@ if (conn) {
 
 > **Source:** [`lib/uloop.c`](https://github.com/jow-/ucode/blob/master/lib/uloop.c)
 > **Live docs:** https://ucode.mein.io/module-uloop.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
@@ -29895,7 +29895,7 @@ if (conn) {
 
 > **Source:** [`lib/zlib.c`](https://github.com/jow-/ucode/blob/master/lib/zlib.c)
 > **Live docs:** https://ucode.mein.io/module-zlib.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 

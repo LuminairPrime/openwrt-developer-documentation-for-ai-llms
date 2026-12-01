@@ -1,7 +1,7 @@
 # OpenWrt Buildroot Complete Reference
 
-> **Source:** https://github.com/openwrt/openwrt (commit: `291615b`)
-> **Generated:** 2026-11-01 09:02 UTC
+> **Source:** https://github.com/openwrt/openwrt (commit: `83fbea0`)
+> **Generated:** 2026-12-01 19:04 UTC
 > **Standalone use:** This file is self-contained. All package category
 > documentation and build system include files are embedded below.
 
@@ -25,7 +25,7 @@ Package metadata, descriptions, and README content extracted from the OpenWrt bu
 # OpenWrt Buildroot: `boot` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/boot
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -576,7 +576,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 # OpenWrt Buildroot: `firmware` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/firmware
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -666,7 +666,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 
 | Field | Value |
 |---|---|
-| Version | 20261019 |
+| Version | 20261124 |
 | Maintainer | Felix Fietkau <nbd@nbd.name> |
 | Source URL | @KERNEL/linux/kernel/firmware |
 
@@ -760,7 +760,7 @@ $ git format-patch -p -k --no-renames --no-binary -o $OPENWRT_ROOT/package/boot/
 # OpenWrt Buildroot: Build System Include Files
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/include
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 Core build system Makefile fragments.
 
@@ -1176,7 +1176,7 @@ Copyright (C) 2016 LEDE Project
 # OpenWrt Buildroot: `kernel` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/kernel
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -1395,7 +1395,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 9.016.01 |
+| Version | 9.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8125 SUBMENU:=Network Devices TITLE:=Realtek RTL8125 PCI 2.5 Gigabit |
 | Source URL | https://github.com/openwrt/rtl8125/releases/download/$(PKG_VERSION) |
@@ -1408,7 +1408,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 10.016.00 |
+| Version | 10.018.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8126 SUBMENU:=Network Devices TITLE:=Realtek RTL8126 PCI 5 Gigabit E |
 | Source URL | https://github.com/openwrt/rtl8126/releases/download/$(PKG_VERSION) |
@@ -1421,7 +1421,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 11.015.00 |
+| Version | 11.017.02 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8127 SUBMENU:=Network Devices TITLE:=Realtek RTL8127 PCI 10 Gigabit  |
 | Source URL | https://github.com/openwrt/rtl8127/releases/download/$(PKG_VERSION) |
@@ -1434,7 +1434,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 8.056.02 |
+| Version | 8.057.00 |
 | License | GPLv2 |
 | Maintainer | Alvaro Fernandez Rojas <noltari@gmail.com> include $(INCLUDE_DIR)/[kernel.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) include $(INCLUDE_DIR)/[package.mk](/openwrt-buildroot-docs/openwrt-buildroot-include-mk.md) define KernelPackage/r8168 SUBMENU:=Network Devices TITLE:=Realtek RTL8168 PCI Gigabit Eth |
 | Source URL | https://github.com/openwrt/rtl8168/releases/download/$(PKG_VERSION) |
@@ -1483,7 +1483,7 @@ Copyright (C) 2016 LEDE Project
 # OpenWrt Buildroot: `libs` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/libs
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -1900,7 +1900,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 3.6.7 |
+| Version | 3.6.8 |
 | License | GPL-2.0-or-later |
 | Source URL | https://github.com/Mbed-TLS/$(PKG_NAME)/releases/download/$(PKG_NAME)-$(PKG_VERSION) |
 
@@ -2097,7 +2097,7 @@ Copyright (C) 2016 LEDE Project
 # OpenWrt Buildroot: `system` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/system
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -2342,7 +2342,7 @@ Copyright (C) 2016 LEDE Project
 # OpenWrt Buildroot: `utils` packages
 
 > **Source:** https://github.com/openwrt/openwrt/tree/master/package/utils
-> **Generated:** 2026-11-01 09:02 UTC from commit `291615b`
+> **Generated:** 2026-12-01 19:04 UTC from commit `83fbea0`
 
 ---
 
@@ -2375,7 +2375,7 @@ Copyright (C) 2016 LEDE Project
 
 | Field | Value |
 |---|---|
-| Version | 2026.09.17 |
+| Version | 2026.11.16 |
 | License | BSD-3-Clause |
 | Source URL | https://github.com/raspberrypi/utils.git |
 

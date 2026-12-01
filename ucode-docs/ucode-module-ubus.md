@@ -2,7 +2,7 @@
 
 > **Source:** [`lib/ubus.c`](https://github.com/jow-/ucode/blob/master/lib/ubus.c)
 > **Live docs:** https://ucode.mein.io/module-ubus.html
-> **Generated:** 2026-11-01 09:00 UTC from commit `a2c42ea`
+> **Generated:** 2026-12-01 19:02 UTC from commit `dcfb42f`
 
 ---
 
